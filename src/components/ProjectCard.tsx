@@ -1,4 +1,5 @@
 import { CalendarClock, User2 } from 'lucide-react';
+import { useLocale } from '../context/LocaleContext';
 import type { Project } from '../types';
 import { ProgressBar } from './ProgressBar';
 import { StatusBadge } from './StatusBadge';
@@ -8,6 +9,8 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
+  const { locale } = useLocale();
+
   return (
     <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-panel">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -20,7 +23,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
       <div className="mt-5 space-y-3">
         <div className="flex items-center justify-between text-sm font-semibold text-slate-600">
-          <span>Execution progress</span>
+          <span>{locale === 'ko' ? '실행 진행률' : 'Execution progress'}</span>
           <span>{project.progress}%</span>
         </div>
         <ProgressBar value={project.progress} />

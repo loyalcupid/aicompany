@@ -1,18 +1,6 @@
 import { useMemo, useState } from 'react';
 import { SendHorizonal, Sparkles } from 'lucide-react';
-
-const departmentOptions = [
-  'All Departments',
-  'Operations / COO',
-  'R&D / CTO',
-  'Marketing / CMO',
-  'Finance / CFO',
-  'Product Sourcing',
-  'Sales Strategy',
-  'Legal & Risk',
-];
-
-const priorityOptions = ['High Priority', 'Medium Priority', 'Low Priority'];
+import { useLocale } from '../context/LocaleContext';
 
 const keywordMap = [
   { terms: ['coffee', 'honey & roi', 'product', 'drip', 'cold brew', 'capsule'], targets: ['Product Sourcing', 'CMO', 'CFO'] },
@@ -23,6 +11,13 @@ const keywordMap = [
 ];
 
 export function CommandInput() {
+  const { locale } = useLocale();
+  const departmentOptions =
+    locale === 'ko'
+      ? ['전체 부서', '운영 / COO', 'R&D / CTO', '마케팅 / CMO', '재무 / CFO', '상품 소싱', '세일즈 전략', '법무 & 리스크']
+      : ['All Departments', 'Operations / COO', 'R&D / CTO', 'Marketing / CMO', 'Finance / CFO', 'Product Sourcing', 'Sales Strategy', 'Legal & Risk'];
+  const priorityOptions = locale === 'ko' ? ['높음', '보통', '낮음'] : ['High Priority', 'Medium Priority', 'Low Priority'];
+
   const [command, setCommand] = useState('');
   const [department, setDepartment] = useState(departmentOptions[0]);
   const [priority, setPriority] = useState(priorityOptions[0]);
@@ -43,12 +38,12 @@ export function CommandInput() {
     });
 
     if (targets.size === 0) {
-      targets.add('COO');
-      targets.add('Relevant AI Teams');
+      targets.add(locale === 'ko' ? 'COO' : 'COO');
+      targets.add(locale === 'ko' ? '관련 AI 팀' : 'Relevant AI Teams');
     }
 
     return Array.from(targets);
-  }, [submittedCommand]);
+  }, [locale, submittedCommand]);
 
   return (
     <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-panel">
@@ -56,9 +51,13 @@ export function CommandInput() {
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
           CEO Directives
         </p>
-        <h2 className="mt-2 text-2xl font-bold text-navy-900">Yang Ho Kim Command Console</h2>
+        <h2 className="mt-2 text-2xl font-bold text-navy-900">
+          {locale === 'ko' ? 'Yang Ho Kim 커맨드 콘솔' : 'Yang Ho Kim Command Console'}
+        </h2>
         <p className="mt-2 text-sm text-slate-500">
-          CEO 명령을 입력하면 AI COO가 관련 부서에 실행 태스크를 분배합니다.
+          {locale === 'ko'
+            ? 'CEO 명령을 입력하면 AI COO가 관련 부서에 실행 태스크를 분배합니다.'
+            : 'Enter a CEO command and the AI COO will route execution tasks to the right departments.'}
         </p>
       </div>
 
@@ -67,12 +66,16 @@ export function CommandInput() {
           value={command}
           onChange={(event) => setCommand(event.target.value)}
           rows={8}
-          placeholder="Enter CEO command... e.g. Launch a Honey & Roi corporate coffee gift campaign with stronger margin visibility."
+          placeholder={
+            locale === 'ko'
+              ? 'CEO 명령을 입력하세요... 예: Honey & Roi 기업용 커피 선물 캠페인을 더 높은 마진 가시성과 함께 런칭해줘.'
+              : 'Enter CEO command... e.g. Launch a Honey & Roi corporate coffee gift campaign with stronger margin visibility.'
+          }
           className="min-h-[220px] rounded-3xl border border-slate-200 bg-slate-50 px-5 py-4 text-sm text-slate-700 outline-none transition focus:border-navy-300 focus:bg-white"
         />
         <div className="space-y-4">
           <label className="block space-y-2">
-            <span className="text-sm font-semibold text-slate-700">Department</span>
+            <span className="text-sm font-semibold text-slate-700">{locale === 'ko' ? '부서' : 'Department'}</span>
             <select
               value={department}
               onChange={(event) => setDepartment(event.target.value)}
@@ -84,7 +87,7 @@ export function CommandInput() {
             </select>
           </label>
           <label className="block space-y-2">
-            <span className="text-sm font-semibold text-slate-700">Priority</span>
+            <span className="text-sm font-semibold text-slate-700">{locale === 'ko' ? '우선순위' : 'Priority'}</span>
             <select
               value={priority}
               onChange={(event) => setPriority(event.target.value)}
@@ -101,7 +104,7 @@ export function CommandInput() {
             className="flex w-full items-center justify-center gap-2 rounded-2xl bg-navy-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-navy-800"
           >
             <SendHorizonal className="h-4 w-4" />
-            Send Command
+            {locale === 'ko' ? '명령 전송' : 'Send Command'}
           </button>
         </div>
       </div>
@@ -114,10 +117,12 @@ export function CommandInput() {
             </div>
             <div>
               <p className="text-sm font-semibold text-navy-900">
-                AI COO analyzed your command and distributed tasks to related AI departments.
+                {locale === 'ko'
+                  ? 'AI COO가 명령을 분석하고 관련 AI 부서에 태스크를 분배했습니다.'
+                  : 'AI COO analyzed your command and distributed tasks to related AI departments.'}
               </p>
               <p className="mt-2 text-sm text-slate-600">
-                Department: {department} · Priority: {priority}
+                {locale === 'ko' ? '부서' : 'Department'}: {department} · {locale === 'ko' ? '우선순위' : 'Priority'}: {priority}
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {relatedDepartments.map((item) => (

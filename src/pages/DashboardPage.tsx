@@ -1,11 +1,12 @@
 import { AlertTriangle, ArrowRight, Crown, Layers3, Sparkles } from 'lucide-react';
+import { useLocale } from '../context/LocaleContext';
 import {
-  dashboardRisks,
-  dashboardStats,
-  departmentSummary,
-  kpiDecisionList,
-  monthlyCommandMetrics,
-  projects,
+  getDashboardRisks,
+  getDashboardStats,
+  getDepartmentSummary,
+  getKpiDecisionList,
+  getMonthlyCommandMetrics,
+  getProjects,
 } from '../data/mockData';
 import { ProgressBar } from '../components/ProgressBar';
 import { ProjectCard } from '../components/ProjectCard';
@@ -13,6 +14,14 @@ import { RiskBadge } from '../components/RiskBadge';
 import { StatCard } from '../components/StatCard';
 
 export function DashboardPage() {
+  const { locale } = useLocale();
+  const dashboardRisks = getDashboardRisks(locale);
+  const dashboardStats = getDashboardStats(locale);
+  const departmentSummary = getDepartmentSummary(locale);
+  const kpiDecisionList = getKpiDecisionList(locale);
+  const monthlyCommandMetrics = getMonthlyCommandMetrics(locale);
+  const projects = getProjects(locale);
+
   return (
     <div className="space-y-8">
       <section className="rounded-[2rem] bg-gradient-to-br from-navy-950 via-navy-800 to-navy-700 p-8 text-white shadow-soft">
@@ -20,14 +29,17 @@ export function DashboardPage() {
           <div>
             <div className="inline-flex items-center rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-gold-200 ring-1 ring-white/10">
               <Crown className="mr-2 h-4 w-4" />
-              CEO Control Overview
+              {locale === 'ko' ? 'CEO 컨트롤 개요' : 'CEO Control Overview'}
             </div>
             <h1 className="mt-5 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Premium AI-operated business dashboard for strategic execution, growth, and risk control.
+              {locale === 'ko'
+                ? '전략 실행, 성장, 리스크 관리를 위한 프리미엄 AI 운영 비즈니스 대시보드.'
+                : 'Premium AI-operated business dashboard for strategic execution, growth, and risk control.'}
             </h1>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-200 sm:text-base">
-              Yang Ho Kim oversees AI executives across operations, marketing, finance, sourcing, legal, and
-              technology with a single investor-presentable control layer.
+              {locale === 'ko'
+                ? 'Yang Ho Kim은 운영, 마케팅, 재무, 소싱, 법무, 기술 전반의 AI 임원진을 하나의 투자자 친화적 컨트롤 레이어에서 관리합니다.'
+                : 'Yang Ho Kim oversees AI executives across operations, marketing, finance, sourcing, legal, and technology with a single investor-presentable control layer.'}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               {monthlyCommandMetrics.map((metric) => (
@@ -42,8 +54,12 @@ export function DashboardPage() {
           <div className="glass-panel rounded-[1.75rem] border border-white/10 p-6 text-slate-900">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">Today’s Key Decisions</p>
-                <h2 className="mt-2 text-xl font-bold text-navy-900">CEO approval queue</h2>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
+                  {locale === 'ko' ? '오늘의 핵심 결정' : "Today's Key Decisions"}
+                </p>
+                <h2 className="mt-2 text-xl font-bold text-navy-900">
+                  {locale === 'ko' ? 'CEO 승인 대기열' : 'CEO approval queue'}
+                </h2>
               </div>
               <Sparkles className="h-5 w-5 text-gold-500" />
             </div>
@@ -72,8 +88,12 @@ export function DashboardPage() {
         <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-panel">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">AI Department Status</p>
-              <h2 className="mt-2 text-xl font-bold text-navy-900">Operations summary</h2>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
+                {locale === 'ko' ? 'AI 부서 상태' : 'AI Department Status'}
+              </p>
+              <h2 className="mt-2 text-xl font-bold text-navy-900">
+                {locale === 'ko' ? '운영 요약' : 'Operations summary'}
+              </h2>
             </div>
             <Layers3 className="h-5 w-5 text-navy-500" />
           </div>
@@ -94,8 +114,12 @@ export function DashboardPage() {
         <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-panel">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">Risk Alerts</p>
-              <h2 className="mt-2 text-xl font-bold text-navy-900">Governance and compliance watchlist</h2>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
+                {locale === 'ko' ? '리스크 알림' : 'Risk Alerts'}
+              </p>
+              <h2 className="mt-2 text-xl font-bold text-navy-900">
+                {locale === 'ko' ? '거버넌스 및 컴플라이언스 워치리스트' : 'Governance and compliance watchlist'}
+              </h2>
             </div>
             <AlertTriangle className="h-5 w-5 text-rose-500" />
           </div>
@@ -117,8 +141,12 @@ export function DashboardPage() {
 
       <section>
         <div className="mb-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">Project Progress</p>
-          <h2 className="mt-2 text-2xl font-bold text-navy-900">Live execution pipeline</h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
+            {locale === 'ko' ? '프로젝트 진행 현황' : 'Project Progress'}
+          </p>
+          <h2 className="mt-2 text-2xl font-bold text-navy-900">
+            {locale === 'ko' ? '실시간 실행 파이프라인' : 'Live execution pipeline'}
+          </h2>
         </div>
         <div className="grid gap-5 xl:grid-cols-2">
           {projects.slice(0, 4).map((project) => (

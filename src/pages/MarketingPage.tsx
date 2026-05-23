@@ -1,16 +1,25 @@
 import { Megaphone } from 'lucide-react';
 import { StatCard } from '../components/StatCard';
 import { StatusBadge } from '../components/StatusBadge';
-import { campaigns, marketingStats } from '../data/mockData';
+import { useLocale } from '../context/LocaleContext';
+import { getCampaigns, getMarketingStats } from '../data/mockData';
 
 export function MarketingPage() {
+  const { locale } = useLocale();
+  const campaigns = getCampaigns(locale);
+  const marketingStats = getMarketingStats(locale);
+
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">Growth Engine</p>
-        <h1 className="mt-2 text-3xl font-bold text-navy-900">Marketing</h1>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
+          {locale === 'ko' ? '성장 엔진' : 'Growth Engine'}
+        </p>
+        <h1 className="mt-2 text-3xl font-bold text-navy-900">{locale === 'ko' ? '마케팅' : 'Marketing'}</h1>
         <p className="mt-2 max-w-3xl text-sm text-slate-600">
-          Content, campaigns, lead generation, and performance metrics curated by the AI CMO.
+          {locale === 'ko'
+            ? 'AI CMO가 관리하는 콘텐츠, 캠페인, 리드 생성, 성과 지표를 보여줍니다.'
+            : 'Content, campaigns, lead generation, and performance metrics curated by the AI CMO.'}
         </p>
       </div>
 

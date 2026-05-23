@@ -1,29 +1,43 @@
 import { ShieldAlert } from 'lucide-react';
-import { dashboardRisks } from '../data/mockData';
+import { useLocale } from '../context/LocaleContext';
+import { getDashboardRisks } from '../data/mockData';
 import { RiskBadge } from '../components/RiskBadge';
 
-const legalRisks = [
-  ...dashboardRisks,
-  {
-    title: 'Customer image upload terms required',
-    description: 'User-submitted media flows need explicit usage, moderation, and deletion terms.',
-    level: 'High' as const,
-  },
-  {
-    title: 'Partnership contract review required',
-    description: 'Hospital and B2B proposal language should be reconciled before external sharing.',
-    level: 'Medium' as const,
-  },
-];
-
 export function LegalPage() {
+  const { locale } = useLocale();
+  const legalRisks = [
+    ...getDashboardRisks(locale),
+    {
+      title: locale === 'ko' ? '고객 이미지 업로드 약관 필요' : 'Customer image upload terms required',
+      description:
+        locale === 'ko'
+          ? '사용자 제출 미디어 흐름에는 사용, 모더레이션, 삭제 관련 약관이 필요합니다.'
+          : 'User-submitted media flows need explicit usage, moderation, and deletion terms.',
+      level: 'High' as const,
+    },
+    {
+      title: locale === 'ko' ? '파트너십 계약서 검토 필요' : 'Partnership contract review required',
+      description:
+        locale === 'ko'
+          ? '병원 및 B2B 제안서 문구는 외부 공유 전에 계약 관점 정리가 필요합니다.'
+          : 'Hospital and B2B proposal language should be reconciled before external sharing.',
+      level: 'Medium' as const,
+    },
+  ];
+
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">Compliance Watchtower</p>
-        <h1 className="mt-2 text-3xl font-bold text-navy-900">Legal & Risk</h1>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">
+          {locale === 'ko' ? '컴플라이언스 워치타워' : 'Compliance Watchtower'}
+        </p>
+        <h1 className="mt-2 text-3xl font-bold text-navy-900">
+          {locale === 'ko' ? '법무 & 리스크' : 'Legal & Risk'}
+        </h1>
         <p className="mt-2 max-w-3xl text-sm text-slate-600">
-          Legal, privacy, advertising, and partnership risks surfaced for executive action.
+          {locale === 'ko'
+            ? '법무, 개인정보, 광고, 파트너십 리스크를 경영진 액션 관점에서 정리했습니다.'
+            : 'Legal, privacy, advertising, and partnership risks surfaced for executive action.'}
         </p>
       </div>
 

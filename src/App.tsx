@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { Topbar } from './components/Topbar';
+import { LocaleProvider, useLocale } from './context/LocaleContext';
 import type { PageKey } from './types';
 import { DashboardPage } from './pages/DashboardPage';
 import { DepartmentsPage } from './pages/DepartmentsPage';
@@ -15,9 +16,10 @@ import { SourcingPage } from './pages/SourcingPage';
 import { LegalPage } from './pages/LegalPage';
 import { SettingsPage } from './pages/SettingsPage';
 
-function App() {
+function AppShell() {
   const [activePage, setActivePage] = useState<PageKey>('dashboard');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { locale } = useLocale();
 
   const page = useMemo(() => {
     switch (activePage) {
@@ -54,17 +56,26 @@ function App() {
     <div className="min-h-screen bg-mesh-light">
       <Sidebar
         activePage={activePage}
+        locale={locale}
         onSelectPage={setActivePage}
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
       />
       <div className="lg:pl-[290px]">
-        <Topbar activePage={activePage} onOpenMobile={() => setMobileOpen(true)} />
+        <Topbar activePage={activePage} locale={locale} onOpenMobile={() => setMobileOpen(true)} />
         <main className="px-4 py-6 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-[1600px]">{page}</div>
         </main>
       </div>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <LocaleProvider>
+      <AppShell />
+    </LocaleProvider>
   );
 }
 

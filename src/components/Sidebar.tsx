@@ -1,15 +1,18 @@
 import { Building2, ChevronLeft, X } from 'lucide-react';
-import { navItems } from '../data/mockData';
-import type { PageKey } from '../types';
+import { getNavItems } from '../data/mockData';
+import type { Locale, PageKey } from '../types';
 
 interface SidebarProps {
   activePage: PageKey;
+  locale: Locale;
   onSelectPage: (page: PageKey) => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
 }
 
-export function Sidebar({ activePage, onSelectPage, mobileOpen, onCloseMobile }: SidebarProps) {
+export function Sidebar({ activePage, locale, onSelectPage, mobileOpen, onCloseMobile }: SidebarProps) {
+  const navItems = getNavItems(locale);
+
   return (
     <>
       <div
@@ -28,7 +31,9 @@ export function Sidebar({ activePage, onSelectPage, mobileOpen, onCloseMobile }:
             </div>
             <div>
               <p className="text-sm font-semibold text-gold-300">AI Agency</p>
-              <h1 className="text-lg font-bold leading-tight">Company Dashboard</h1>
+              <h1 className="text-lg font-bold leading-tight">
+                {locale === 'ko' ? '컴퍼니 대시보드' : 'Company Dashboard'}
+              </h1>
             </div>
           </div>
           <button
@@ -44,7 +49,9 @@ export function Sidebar({ activePage, onSelectPage, mobileOpen, onCloseMobile }:
           <div className="rounded-3xl border border-white/10 bg-white/5 p-4">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">CEO</p>
             <p className="mt-2 text-lg font-bold">Yang Ho Kim</p>
-            <p className="mt-1 text-sm text-slate-300">Virtual AI-operated company orchestrator</p>
+            <p className="mt-1 text-sm text-slate-300">
+              {locale === 'ko' ? '버추얼 AI 운영 회사 오케스트레이터' : 'Virtual AI-operated company orchestrator'}
+            </p>
           </div>
         </div>
 

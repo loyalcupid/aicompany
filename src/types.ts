@@ -1,5 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 
+export type Locale = 'en' | 'ko';
+
 export type PageKey =
   | 'dashboard'
   | 'departments'

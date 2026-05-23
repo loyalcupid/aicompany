@@ -1,4 +1,5 @@
 import { ClipboardList } from 'lucide-react';
+import { useLocale } from '../context/LocaleContext';
 import type { MeetingReport } from '../types';
 
 interface MeetingReportCardProps {
@@ -6,6 +7,8 @@ interface MeetingReportCardProps {
 }
 
 export function MeetingReportCard({ item }: MeetingReportCardProps) {
+  const { locale } = useLocale();
+
   return (
     <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-panel">
       <div className="flex items-start gap-4">
@@ -18,7 +21,7 @@ export function MeetingReportCard({ item }: MeetingReportCardProps) {
           </p>
           <p className="mt-3 text-sm leading-6 text-slate-600">{item.summary}</p>
           <div className="mt-4 rounded-2xl bg-slate-50 px-4 py-3 text-sm font-medium text-slate-700">
-            Outcome: {item.outcome}
+            {locale === 'ko' ? '결론' : 'Outcome'}: {item.outcome}
           </div>
         </div>
       </div>
