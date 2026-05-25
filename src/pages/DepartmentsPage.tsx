@@ -17,8 +17,8 @@ export function DepartmentsPage() {
         </h1>
         <p className="mt-2 max-w-3xl text-sm text-slate-600">
           {locale === 'ko'
-            ? '운영 미션, 라이브 워크스트림, 임원 요약을 가진 AI 리더들을 확인할 수 있습니다.'
-            : 'Cross-functional AI leaders with operational missions, live workstreams, and executive summaries.'}
+            ? '현재 프로젝트 운영에 참여하는 AI 리더들의 역할, 진행 상황, 리포트 요약을 확인할 수 있습니다.'
+            : 'Review each AI leader’s mission, active workstream, and operating report summary.'}
         </p>
       </div>
       <div className="grid gap-5 xl:grid-cols-2">

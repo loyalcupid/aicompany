@@ -19,7 +19,7 @@ export function LegalPage() {
       title: locale === 'ko' ? '파트너십 계약서 검토 필요' : 'Partnership contract review required',
       description:
         locale === 'ko'
-          ? '병원 및 B2B 제안서 문구는 외부 공유 전에 계약 관점 정리가 필요합니다.'
+          ? '병원 및 B2B 제안 문구는 외부 공유 전에 계약 관점 정리가 필요합니다.'
           : 'Hospital and B2B proposal language should be reconciled before external sharing.',
       level: 'Medium' as const,
     },
@@ -36,8 +36,8 @@ export function LegalPage() {
         </h1>
         <p className="mt-2 max-w-3xl text-sm text-slate-600">
           {locale === 'ko'
-            ? '법무, 개인정보, 광고, 파트너십 리스크를 경영진 액션 관점에서 정리했습니다.'
-            : 'Legal, privacy, advertising, and partnership risks surfaced for executive action.'}
+            ? '개인정보, 약관, 업로드 정책, 광고 문구 관련 리스크를 검토합니다.'
+            : 'Review privacy, terms, upload-policy, and messaging risks across the company.'}
         </p>
       </div>
 

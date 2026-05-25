@@ -17,8 +17,8 @@ export function MeetingPage() {
         </h1>
         <p className="mt-2 max-w-3xl text-sm text-slate-600">
           {locale === 'ko'
-            ? 'COO, CTO, CMO, CFO, 상품 소싱, 세일즈, 법무 리더십의 주간 요약을 모았습니다.'
-            : 'Consolidated summaries from COO, CTO, CMO, CFO, Product Sourcing, Sales, and Legal leadership.'}
+            ? 'Coffee Atlas 중심 주간 운영 리뷰와 부서별 결론을 확인합니다.'
+            : 'Review the weekly operating summary and outcomes from each executive function.'}
         </p>
       </div>
       <div className="grid gap-5 xl:grid-cols-2">

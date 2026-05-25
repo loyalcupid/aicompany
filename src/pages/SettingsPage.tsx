@@ -6,7 +6,13 @@ export function SettingsPage() {
   const fields = [
     { label: locale === 'ko' ? '회사명' : 'Company Name', value: 'AI Agency Company' },
     { label: locale === 'ko' ? 'CEO 이름' : 'CEO Name', value: 'Yang Ho Kim' },
-    { label: locale === 'ko' ? '주요 사업' : 'Main Business', value: locale === 'ko' ? 'AI 운영 벤처 스튜디오 & 디지털 제품 회사' : 'AI-operated venture studio & digital product company' },
+    {
+      label: locale === 'ko' ? '주요 사업' : 'Main Business',
+      value:
+        locale === 'ko'
+          ? 'AI 운영 벤처 스튜디오 & 디지털 제품 회사'
+          : 'AI-operated venture studio & digital product company',
+    },
     { label: locale === 'ko' ? '기본 통화' : 'Default Currency', value: 'KRW (₩)' },
     { label: locale === 'ko' ? '대시보드 테마' : 'Dashboard Theme', value: locale === 'ko' ? '프리미엄 네이비 & 골드' : 'Premium Navy & Gold' },
   ];

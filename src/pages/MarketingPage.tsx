@@ -18,8 +18,8 @@ export function MarketingPage() {
         <h1 className="mt-2 text-3xl font-bold text-navy-900">{locale === 'ko' ? '마케팅' : 'Marketing'}</h1>
         <p className="mt-2 max-w-3xl text-sm text-slate-600">
           {locale === 'ko'
-            ? 'AI CMO가 관리하는 콘텐츠, 캠페인, 리드 생성, 성과 지표를 보여줍니다.'
-            : 'Content, campaigns, lead generation, and performance metrics curated by the AI CMO.'}
+            ? '콘텐츠, 캠페인, 리드 생성, 상용화 메시지 확장 현황을 확인합니다.'
+            : 'Track content, campaigns, lead generation, and commercialization messaging.'}
         </p>
       </div>
 

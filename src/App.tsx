@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { Topbar } from './components/Topbar';
 import { LocaleProvider, useLocale } from './context/LocaleContext';
+import { ProjectProvider } from './context/ProjectContext';
 import type { PageKey } from './types';
 import { DashboardPage } from './pages/DashboardPage';
 import { DepartmentsPage } from './pages/DepartmentsPage';
@@ -74,7 +75,9 @@ function AppShell() {
 function App() {
   return (
     <LocaleProvider>
-      <AppShell />
+      <ProjectProvider>
+        <AppShell />
+      </ProjectProvider>
     </LocaleProvider>
   );
 }

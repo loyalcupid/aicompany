@@ -1,8 +1,12 @@
 import { CommandInput } from '../components/CommandInput';
 import { useLocale } from '../context/LocaleContext';
+import { useProject } from '../context/ProjectContext';
+import { getProjectWorkspace } from '../data/mockData';
 
 export function CommandCenterPage() {
   const { locale } = useLocale();
+  const { selectedProjectId } = useProject();
+  const workspace = getProjectWorkspace(locale, selectedProjectId);
 
   return (
     <div className="space-y-6">
@@ -11,12 +15,12 @@ export function CommandCenterPage() {
           {locale === 'ko' ? 'CEO 커맨드 센터' : 'CEO Command Center'}
         </p>
         <h1 className="mt-2 text-3xl font-bold text-navy-900">
-          {locale === 'ko' ? '전략 명령 분배' : 'Strategic command distribution'}
+          {locale === 'ko' ? '프로젝트 연동형 전략 명령 분배' : 'Project-Linked Strategic Command Distribution'}
         </h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-600">
+        <p className="mt-2 max-w-4xl text-sm text-slate-600">
           {locale === 'ko'
-            ? 'CEO 지시를 입력하고 AI COO가 상품, 재무, 마케팅, 법무, 엔지니어링에 어떻게 작업을 분배하는지 확인하세요.'
-            : 'Submit executive directives and preview how the AI COO routes work across product, finance, marketing, legal, and engineering.'}
+            ? `${workspace.title}를 기준으로 CEO 명령을 입력하면, AI COO가 관련 부서의 실제 실행 항목으로 분해합니다.`
+            : `Enter CEO directives against ${workspace.title}, and the AI COO will break them into real execution actions across the company.`}
         </p>
       </div>
       <CommandInput />

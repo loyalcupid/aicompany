@@ -33,13 +33,13 @@ export function DashboardPage() {
             </div>
             <h1 className="mt-5 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">
               {locale === 'ko'
-                ? '전략 실행, 성장, 리스크 관리를 위한 프리미엄 AI 운영 비즈니스 대시보드.'
-                : 'Premium AI-operated business dashboard for strategic execution, growth, and risk control.'}
+                ? '전략 실행, 상용화, 리스크 관리를 위한 AI 운영 회사 대시보드.'
+                : 'An AI-operated company dashboard built for strategy, commercialization, and risk control.'}
             </h1>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-200 sm:text-base">
               {locale === 'ko'
-                ? 'Yang Ho Kim은 운영, 마케팅, 재무, 소싱, 법무, 기술 전반의 AI 임원진을 하나의 투자자 친화적 컨트롤 레이어에서 관리합니다.'
-                : 'Yang Ho Kim oversees AI executives across operations, marketing, finance, sourcing, legal, and technology with a single investor-presentable control layer.'}
+                ? '현재 AI Agency Company는 Coffee Atlas 상용화 및 대중화를 핵심 운영 프로젝트로 삼아 전사 실행을 정렬하고 있습니다.'
+                : 'AI Agency Company is now aligning cross-functional execution around Coffee Atlas commercialization and mass adoption as its primary operating project.'}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               {monthlyCommandMetrics.map((metric) => (
@@ -148,9 +148,9 @@ export function DashboardPage() {
             {locale === 'ko' ? '실시간 실행 파이프라인' : 'Live execution pipeline'}
           </h2>
         </div>
-        <div className="grid gap-5 xl:grid-cols-2">
-          {projects.slice(0, 4).map((project) => (
-            <ProjectCard key={project.name} project={project} />
+        <div className="grid gap-5 xl:grid-cols-3">
+          {projects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
       </section>

@@ -21,8 +21,8 @@ export function FinancePage() {
         <h1 className="mt-2 text-3xl font-bold text-navy-900">{locale === 'ko' ? '재무' : 'Finance'}</h1>
         <p className="mt-2 max-w-3xl text-sm text-slate-600">
           {locale === 'ko'
-            ? '매출 건강도, 마진, 현금 런웨이, 사업 포트폴리오 비중을 시각화했습니다.'
-            : 'Revenue health, margin clarity, cash runway, and business mix visualized for executive review.'}
+            ? '월간 매출, 비용, 마진, 현금 런웨이, 포트폴리오 매출 비중을 확인합니다.'
+            : 'Review monthly revenue, cost structure, margin, runway, and portfolio mix.'}
         </p>
       </div>
 

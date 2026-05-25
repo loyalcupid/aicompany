@@ -16,6 +16,11 @@ export type PageKey =
   | 'legal'
   | 'settings';
 
+export type ProjectId =
+  | 'coffee-atlas-commercialization'
+  | 'honey-roi-launch'
+  | 'insurance-search-mvp';
+
 export interface NavItem {
   key: PageKey;
   label: string;
@@ -41,12 +46,14 @@ export interface Department {
 }
 
 export interface Project {
+  id: ProjectId;
   name: string;
   progress: number;
   owner: string;
   due: string;
   status: 'On Track' | 'Needs Review' | 'At Risk';
   summary: string;
+  category: string;
 }
 
 export interface RiskItem {
@@ -82,4 +89,37 @@ export interface ProductRow {
   estimatedCost: string;
   expectedMargin: string;
   status: 'Ready' | 'Negotiating' | 'Reviewing';
+}
+
+export interface ProjectDecision {
+  title: string;
+  owner: string;
+  due: string;
+  note: string;
+}
+
+export interface ProjectDepartmentExecution {
+  department: string;
+  executive: string;
+  role: string;
+  currentActions: string[];
+  nextActions: string[];
+  risks: string[];
+  health: 'Strong' | 'Watch' | 'Blocked';
+}
+
+export interface ProjectWorkspace {
+  id: ProjectId;
+  title: string;
+  subtitle: string;
+  objective: string;
+  stage: string;
+  progress: number;
+  owner: string;
+  targetUsers: string;
+  focusAreas: string[];
+  kpis: StatItem[];
+  decisions: ProjectDecision[];
+  risks: RiskItem[];
+  departments: ProjectDepartmentExecution[];
 }

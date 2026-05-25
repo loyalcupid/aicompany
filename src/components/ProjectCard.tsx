@@ -6,16 +6,23 @@ import { StatusBadge } from './StatusBadge';
 
 interface ProjectCardProps {
   project: Project;
+  selected?: boolean;
+  onSelect?: () => void;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, selected = false, onSelect }: ProjectCardProps) {
   const { locale } = useLocale();
 
-  return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-panel">
+  const content = (
+    <div
+      className={`rounded-3xl border bg-white p-6 shadow-panel transition ${
+        selected ? 'border-navy-300 ring-2 ring-navy-100' : 'border-slate-200'
+      } ${onSelect ? 'cursor-pointer hover:-translate-y-0.5 hover:shadow-soft' : ''}`}
+    >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-lg font-bold text-navy-900">{project.name}</h3>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-600">{project.category}</p>
+          <h3 className="mt-2 text-lg font-bold text-navy-900">{project.name}</h3>
           <p className="mt-2 text-sm text-slate-600">{project.summary}</p>
         </div>
         <StatusBadge status={project.status} />
@@ -41,4 +48,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
       </div>
     </div>
   );
+
+  if (onSelect) {
+    return (
+      <button type="button" onClick={onSelect} className="w-full text-left">
+        {content}
+      </button>
+    );
+  }
+
+  return content;
 }

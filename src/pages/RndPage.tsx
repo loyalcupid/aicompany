@@ -7,11 +7,31 @@ export function RndPage() {
   const { locale } = useLocale();
   const projects = getProjects(locale);
   const devCards = [
-    { title: locale === 'ko' ? 'Coffee Atlas 구글 로그인' : 'Coffee Atlas Google Login', icon: Globe2, summary: locale === 'ko' ? '인증 UX와 리다이렉트 동작 설계 검토.' : 'Authentication UX and redirect behavior design review.' },
-    { title: locale === 'ko' ? 'Coffee Atlas 사진 업로드' : 'Coffee Atlas photo upload', icon: UploadCloud, summary: locale === 'ko' ? '이미지 선택, 업로드 상태, 모더레이션, 저장 경로 흐름.' : 'Image selection, upload state, moderation, and storage path flow.' },
-    { title: locale === 'ko' ? '보험 약관 PDF 검색 MVP' : 'Insurance policy PDF search MVP', icon: Database, summary: locale === 'ko' ? '보험 약관 문서 검색 인제스트 및 조회 개념 설계.' : 'Searchable ingestion and retrieval concept for policy documents.' },
-    { title: locale === 'ko' ? 'BankDiary 제휴 랜딩페이지' : 'BankDiary partnership landing page', icon: Code2, summary: locale === 'ko' ? '기관 리드 전환과 신뢰 형성을 위한 랜딩페이지.' : 'Conversion-focused page for institutional lead capture and trust.' },
-    { title: locale === 'ko' ? 'AI 상담 챗봇' : 'AI consultation chatbot', icon: MessageSquareCode, summary: locale === 'ko' ? '리드 분류와 지원 안내를 위한 대화형 인터페이스.' : 'Conversational guidance surface for lead qualification and support.' },
+    {
+      title: locale === 'ko' ? 'Coffee Atlas 구글 로그인' : 'Coffee Atlas Google Login',
+      icon: Globe2,
+      summary: locale === 'ko' ? '인증 UX와 초기 유저 진입 흐름 정리.' : 'Authentication UX and first-session entry flow.',
+    },
+    {
+      title: locale === 'ko' ? 'Coffee Atlas 사진 업로드' : 'Coffee Atlas photo upload',
+      icon: UploadCloud,
+      summary: locale === 'ko' ? '업로드, 저장, 동의, 정책 흐름 안정화.' : 'Upload, save, consent, and policy flow hardening.',
+    },
+    {
+      title: locale === 'ko' ? '보험 약관 PDF 검색 MVP' : 'Insurance policy PDF search MVP',
+      icon: Database,
+      summary: locale === 'ko' ? '탐색형 검색 서비스의 문서 처리 설계.' : 'Document handling for the exploration search MVP.',
+    },
+    {
+      title: locale === 'ko' ? 'BankDiary 제휴 랜딩페이지' : 'BankDiary partnership landing page',
+      icon: Code2,
+      summary: locale === 'ko' ? '기관 제휴용 전환형 랜딩페이지.' : 'Conversion-focused landing page for institutional leads.',
+    },
+    {
+      title: locale === 'ko' ? 'AI 상담 챗봇' : 'AI consultation chatbot',
+      icon: MessageSquareCode,
+      summary: locale === 'ko' ? '리드 분류와 안내용 대화형 인터페이스.' : 'Conversational intake and guidance interface.',
+    },
   ];
 
   return (
@@ -23,8 +43,8 @@ export function RndPage() {
         <h1 className="mt-2 text-3xl font-bold text-navy-900">R&D / CTO</h1>
         <p className="mt-2 max-w-3xl text-sm text-slate-600">
           {locale === 'ko'
-            ? '웹앱, 자동화 시스템, 검색 도구, AI 인터페이스 전반의 개발 우선순위를 보여줍니다.'
-            : 'Development priorities across web apps, automation systems, search tools, and AI interfaces.'}
+            ? '제품, 자동화, 검색, 인터페이스 개발 우선순위를 관리합니다.'
+            : 'Track product, automation, search, and interface development priorities.'}
         </p>
       </div>
 
@@ -44,16 +64,9 @@ export function RndPage() {
       </div>
 
       <div className="grid gap-5 xl:grid-cols-2">
-        {projects
-          .filter((project) =>
-            [
-              locale === 'ko' ? 'Coffee Atlas 사진 업로드 기능' : 'Coffee Atlas photo upload feature',
-              locale === 'ko' ? '보험 약관 PDF 검색 MVP' : 'Insurance policy PDF search MVP',
-            ].includes(project.name),
-          )
-          .map((project) => (
-            <ProjectCard key={project.name} project={project} />
-          ))}
+        {projects.slice(0, 2).map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
       </div>
     </div>
   );
